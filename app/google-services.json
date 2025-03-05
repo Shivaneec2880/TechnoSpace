@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "241532280085",
+    "project_id": "technospace-9a57e",
+    "storage_bucket": "technospace-9a57e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:241532280085:android:9d7ac81bf4519817311d1c",
+        "android_client_info": {
+          "package_name": "com.example.technospacce"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCuTThpRqPPARf97XKX7VpX17TcrZ31ZjQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
