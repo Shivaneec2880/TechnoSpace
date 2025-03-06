@@ -1,125 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:fillViewport="true">
+    android:padding="12dp">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/profile_image"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:src="@drawable/ic_profile_black_24dp"
+        app:civ_border_width="2dp"
+        app:civ_border_color="@android:color/darker_gray"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <TextView
+        android:id="@+id/username"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="?attr/selectableItemBackground">
+        android:text="Username"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:layout_marginStart="12dp"
+        app:layout_constraintStart_toEndOf="@id/profile_image"
+        app:layout_constraintTop_toTopOf="@id/profile_image"
+        app:layout_constraintEnd_toEndOf="parent" />
 
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:id="@+id/circleImageView"
-            android:layout_width="@dimen/profile_photo_medium"
-            android:layout_height="@dimen/profile_photo_medium"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="16dp"
-            android:src="@drawable/ic_person_placeholder"
-            android:transitionName="@string/transition_profile_img"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/guideline"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.0" />
+    <TextView
+        android:id="@+id/fullname"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Full Name"
+        android:textSize="14sp"
+        android:textColor="#666"
+        android:layout_marginStart="12dp"
+        app:layout_constraintStart_toEndOf="@id/profile_image"
+        app:layout_constraintTop_toBottomOf="@id/username"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/profile_image" />
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvName"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textSize="16dp"
-            android:textStyle="bold"
-            android:transitionName="@string/transition_name"
-            app:layout_constraintStart_toStartOf="@+id/guideline"
-            app:layout_constraintTop_toTopOf="parent"
-            android:text="Larissa" />
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvMentorshipAvailability"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/guideline"
-            app:layout_constraintTop_toBottomOf="@+id/tvName"
-            android:text="Available to mentor and be a mentee" />
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvInterests"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:layout_marginBottom="8dp"
-            android:ellipsize="end"
-            android:maxLines="2"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/guideline"
-            app:layout_constraintTop_toBottomOf="@+id/tvMentorshipAvailability"
-            app:layout_constraintVertical_bias="1.0"
-            android:text="Interests: Web Dev, LinkedIn Optimization" />
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvMentorName"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Mentor: John Doe"
-            app:layout_constraintTop_toBottomOf="@+id/tvInterests"
-            app:layout_constraintStart_toStartOf="@+id/guideline" />
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvMenteeName"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Mentee: Jane Smith"
-            app:layout_constraintTop_toBottomOf="@+id/tvMentorName"
-            app:layout_constraintStart_toStartOf="@+id/guideline" />
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvCreationDate"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Created on: 01/01/2024"
-            app:layout_constraintTop_toBottomOf="@+id/tvMenteeName"
-            app:layout_constraintStart_toStartOf="@+id/guideline" />
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvEndDate"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="End Date: 01/06/2024"
-            app:layout_constraintTop_toBottomOf="@+id/tvCreationDate"
-            app:layout_constraintStart_toStartOf="@+id/guideline" />
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvNotes"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Notes: Completed initial mentorship phase."
-            app:layout_constraintTop_toBottomOf="@+id/tvEndDate"
-            app:layout_constraintStart_toStartOf="@+id/guideline" />
-
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_begin="68dp" />
-
-        <TextView
-            android:id="@+id/tvUsername"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            app:layout_constraintBottom_toBottomOf="@+id/tvName"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/tvName"
-            android:text="Nishaa" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

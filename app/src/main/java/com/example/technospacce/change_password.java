@@ -1,64 +1,125 @@
 package com.example.technospacce;
 
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
+import android.text.TextUtils;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link change_password#newInstance} factory method to
- * create an instance of this fragment.
- */
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FirebaseFirestore;
+
 public class change_password extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private EditText etCurrentPassword, etNewPassword, etConfirmPassword;
+    private FirebaseAuth mAuth;
+    private FirebaseFirestore db;
+    private String storedPassword; // To store Firestore password
 
     public change_password() {
         // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment BlankFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static change_password newInstance(String param1, String param2) {
-        change_password fragment = new change_password();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
-    }
-
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_change_password, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        mAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
+
+        etCurrentPassword = view.findViewById(R.id.etCurrentPassword);
+        etNewPassword = view.findViewById(R.id.etNewPassword);
+        etConfirmPassword = view.findViewById(R.id.etConfirmPassword);
+        Button btnChangePassword = view.findViewById(R.id.btnChangePassword);
+
+        // Fetch stored password from Firestore
+        fetchUserPassword();
+
+        btnChangePassword.setOnClickListener(v -> changeUserPassword());
+    }
+
+    private void fetchUserPassword() {
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user == null) {
+            Toast.makeText(getActivity(), "User not logged in", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String userId = user.getUid(); // Get the logged-in user's UID
+        DocumentReference userRef = db.collection("users").document(userId);
+
+        userRef.get().addOnSuccessListener(documentSnapshot -> {
+            if (documentSnapshot.exists() && documentSnapshot.contains("password")) {
+                storedPassword = documentSnapshot.getString("password");
+                Log.d("Firestore", "Fetched password: " + storedPassword);
+            } else {
+                Toast.makeText(getActivity(), "Password not found in Firestore", Toast.LENGTH_SHORT).show();
+            }
+        }).addOnFailureListener(e -> {
+            Toast.makeText(getActivity(), "Error fetching user data", Toast.LENGTH_SHORT).show();
+            Log.e("Firestore", "Error fetching password: " + e.getMessage());
+        });
+    }
+
+    private void changeUserPassword() {
+        String currentPassword = etCurrentPassword.getText().toString().trim();
+        String newPassword = etNewPassword.getText().toString().trim();
+        String confirmPassword = etConfirmPassword.getText().toString().trim();
+
+        if (TextUtils.isEmpty(currentPassword)) {
+            etCurrentPassword.setError("Enter current password");
+            return;
+        }
+
+        if (TextUtils.isEmpty(newPassword)) {
+            etNewPassword.setError("Enter new password");
+            return;
+        }
+
+        if (TextUtils.isEmpty(confirmPassword)) {
+            etConfirmPassword.setError("Confirm your password");
+            return;
+        }
+
+        if (!newPassword.equals(confirmPassword)) {
+            etConfirmPassword.setError("Passwords do not match");
+            return;
+        }
+
+        if (!currentPassword.equals(storedPassword)) {
+            etCurrentPassword.setError("Current password is incorrect");
+            return;
+        }
+
+        // Update password in Firestore
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user != null) {
+            String userId = user.getUid();
+            db.collection("users").document(userId)
+                    .update("password", newPassword)
+                    .addOnSuccessListener(aVoid -> {
+                        Toast.makeText(getActivity(), "Password changed successfully", Toast.LENGTH_SHORT).show();
+                    })
+                    .addOnFailureListener(e -> {
+                        Toast.makeText(getActivity(), "Failed to update password: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                        Log.e("Firestore", "Error updating password: " + e.getMessage());
+                    });
+        }
     }
 }

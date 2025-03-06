@@ -45,12 +45,11 @@ public class MainActivity extends AppCompatActivity {
                     selectedFragment = new relation();
                     isProfileFragment = false;
                 } else if (item.getItemId() == R.id.navigation_members) {
-                    selectedFragment = new MembersFragment();
+                    selectedFragment = MembersFragment.createMembersFragment();
                     isProfileFragment = false;
                 } else if (item.getItemId() == R.id.navigation_requests) {
-                    Intent intent = new Intent(MainActivity.this, RequestDetailActivity.class);
-                    startActivity(intent);
-                    return true;
+                    selectedFragment = new RequestsFragment();
+                    isProfileFragment = false;
                 }
 
                 // If a fragment is selected, replace the current fragment

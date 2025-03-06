@@ -248,5 +248,6 @@
     <string name="yes">Yes</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="you_must_accept_the_terms_and_conditions">You must accept the terms and conditions!</string>
 
 </resources>

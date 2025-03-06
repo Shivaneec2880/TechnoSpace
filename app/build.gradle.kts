@@ -33,7 +33,7 @@ android {
 }
 
 dependencies {
-    // AndroidX Core libraries
+    // AndroidX Core Libraries
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
@@ -42,17 +42,25 @@ dependencies {
     // Additional Libraries
     implementation(libs.swiperefreshlayout)
     implementation(libs.circleimageview)
-    implementation(libs.firebase.firestore)
-    implementation(libs.firebase.auth)
 
-    // Test dependencies
+    // Firebase Dependencies
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.google.firebase.firestore)
+    implementation(libs.firebase.messaging)
+    implementation(libs.google.firebase.analytics)
+    implementation(libs.circleimageview)
+
+    // Google Play Services
+    implementation(libs.play.services.auth)
+    implementation(libs.play.services.location)
+    implementation(libs.com.google.firebase.firebase.auth)
+    implementation(libs.firebase.database)
+
+    // Test Dependencies
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
 
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.analytics)
-
-
-
+    implementation(libs.glide)
+    annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
 }

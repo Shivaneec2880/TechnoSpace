@@ -33,27 +33,11 @@
 
 
             <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/appCompatTextView3"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginStart="32dp"
-                android:layout_marginEnd="32dp"
-                android:text="@string/about_anitab"
-                android:textAlignment="center"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/appCompatImageView" />
-
-            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/appCompatTextView2"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginStart="32dp"
-                android:layout_marginTop="4dp"
                 android:layout_marginEnd="32dp"
                 android:text="@string/about_app"
                 android:textAlignment="center"
@@ -61,7 +45,7 @@
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/appCompatTextView3" />
+                tools:layout_editor_absoluteY="376dp" />
 
 
             <androidx.appcompat.widget.AppCompatTextView
@@ -160,16 +144,6 @@
                         android:padding="8dp"
                         app:srcCompat="@drawable/ic_zulip" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="@string/anitab_open_source_zulip"
-                        android:textColor="#fff"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
                 </LinearLayout>
 
             </androidx.cardview.widget.CardView>

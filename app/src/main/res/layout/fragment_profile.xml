@@ -14,38 +14,24 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <!-- Username EditText -->
-            <androidx.appcompat.widget.AppCompatEditText
-                android:id="@+id/etUserName"
+            <!-- Username TextInputLayout (FIXED) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tiUserName"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="16dp"
                 android:hint="@string/name"
-                android:text="John Doe"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"/>
-
-            <!-- Username TextInputLayout -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tiUsername"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="16dp"
-                android:hint="@string/username"
-                app:layout_constraintTop_toBottomOf="@+id/etUserName"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent">
+                app:layout_constraintTop_toTopOf="parent">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etUserName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Username"
-                    android:enabled="false"/>
+                    android:text="John Doe"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Email TextInputLayout -->
@@ -57,20 +43,21 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginEnd="16dp"
                 android:hint="@string/email"
-                app:layout_constraintTop_toBottomOf="@+id/tiUsername"
+                app:layout_constraintTop_toBottomOf="@+id/tiUserName"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etEmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="email@example.com"
                     android:enabled="false"/>
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Available to Mentor TextView -->
+            <!-- Available to Mentor -->
             <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/textView2"
+                android:id="@+id/tvAvailableToMentor"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/available_to_mentor"
@@ -78,10 +65,8 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/switchAvailableToMentor"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="16dp"/>
+                android:layout_marginTop="16dp"/>
 
-            <!-- Available to Mentor Switch -->
             <Switch
                 android:id="@+id/switchAvailableToMentor"
                 android:layout_width="wrap_content"
@@ -89,14 +74,12 @@
                 android:enabled="false"
                 app:layout_constraintTop_toBottomOf="@+id/tiEmail"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/textView2"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="16dp"
-                tools:ignore="UseSwitchCompatOrMaterialXml" />
+                app:layout_constraintStart_toEndOf="@+id/tvAvailableToMentor"
+                android:layout_marginTop="16dp"/>
 
-            <!-- Need Mentorship TextView -->
+            <!-- Need Mentorship -->
             <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/textView3"
+                android:id="@+id/tvNeedMentorship"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/need_mentoring"
@@ -104,10 +87,8 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/switchNeedMentorship"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="16dp"/>
+                android:layout_marginTop="16dp"/>
 
-            <!-- Need Mentorship Switch -->
             <Switch
                 android:id="@+id/switchNeedMentorship"
                 android:layout_width="wrap_content"
@@ -115,11 +96,10 @@
                 android:enabled="false"
                 app:layout_constraintTop_toBottomOf="@+id/switchAvailableToMentor"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/textView3"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="16dp"/>
+                app:layout_constraintStart_toEndOf="@+id/tvNeedMentorship"
+                android:layout_marginTop="16dp"/>
 
-            <!-- Bio TextInputLayout -->
+            <!-- Bio -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tiBio"
                 android:layout_width="0dp"
@@ -133,13 +113,14 @@
                 app:layout_constraintStart_toStartOf="parent">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etBio"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Bio information"
                     android:enabled="false"/>
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Slack Username TextInputLayout -->
+            <!-- Slack Username -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tiSlackUsername"
                 android:layout_width="0dp"
@@ -153,13 +134,14 @@
                 app:layout_constraintStart_toStartOf="parent">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etSlackUsername"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="slackuser123"
                     android:enabled="false"/>
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Location TextInputLayout -->
+            <!-- Location -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tiLocation"
                 android:layout_width="0dp"
@@ -173,13 +155,14 @@
                 app:layout_constraintStart_toStartOf="parent">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etLocation"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Address"
                     android:enabled="false"/>
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Organization TextInputLayout -->
+            <!-- Organization -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tiOrganization"
                 android:layout_width="0dp"
@@ -193,13 +176,14 @@
                 app:layout_constraintStart_toStartOf="parent">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etOrganization"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="My Organization"
                     android:enabled="false"/>
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Occupation TextInputLayout -->
+            <!-- Occupation -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tiOccupation"
                 android:layout_width="0dp"
@@ -213,13 +197,14 @@
                 app:layout_constraintStart_toStartOf="parent">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etOccupation"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Developer"
+                    android:text="Occupation"
                     android:enabled="false"/>
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Skills TextInputLayout -->
+            <!-- Skills -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tiSkills"
                 android:layout_width="0dp"
@@ -233,13 +218,14 @@
                 app:layout_constraintStart_toStartOf="parent">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etSkills"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Android, Java, Kotlin"
+                    android:text="Skills"
                     android:enabled="false"/>
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Interests TextInputLayout -->
+            <!-- Interests -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tiInterests"
                 android:layout_width="0dp"
@@ -253,9 +239,10 @@
                 app:layout_constraintStart_toStartOf="parent">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etInterests"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Music, Coding, Reading"
+                    android:text="Interests"
                     android:enabled="false"/>
             </com.google.android.material.textfield.TextInputLayout>
 

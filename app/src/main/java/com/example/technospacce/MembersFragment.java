@@ -1,47 +1,93 @@
 package com.example.technospacce;
 
-
+import android.annotation.SuppressLint;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
+
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.QuerySnapshot;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class MembersFragment extends Fragment {
 
-    private RecyclerView rvMembers;
-    private MemberAdapter adapter;
+    private RecyclerView recyclerView;
+    private MemberAdapter memberAdapter;
     private List<Member> memberList;
 
-    public MembersFragment() {
-        // Required empty public constructor
+    public static MembersFragment createMembersFragment() {
+        return new MembersFragment();
     }
 
+    @SuppressLint("MissingInflatedId")
+    @Nullable
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_members, container, false);
-    }
+    public View onCreateView(@NonNull LayoutInflater inflater,
+                             @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_members, container, false);
 
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
+        recyclerView = view.findViewById(R.id.recyclerView);
+        recyclerView.setHasFixedSize(true);
+        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        rvMembers = view.findViewById(R.id.rvMembers);
-        rvMembers.setLayoutManager(new LinearLayoutManager(requireContext()));
-
-        // Sample Data
         memberList = new ArrayList<>();
-        memberList.add(new Member("Isabel Costa", "Lola Zink", "Yesterday", "10/09/2018", "Improve LinkedIn Profile"));
-        memberList.add(new Member("John Doe", "Jane Smith", "Today", "12/12/2023", "Practice Java"));
+        memberAdapter = new MemberAdapter(getContext(), memberList);
+        recyclerView.setAdapter(memberAdapter);
 
-        adapter = new MemberAdapter(memberList);
-        rvMembers.setAdapter(adapter);
+        loadMembers();
+
+        return view;
+    }
+
+    private void loadMembers() {
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+        // Query to get members from Firestore
+        db.collection("users")
+                .get()
+                .addOnSuccessListener(queryDocumentSnapshots -> {
+                    // Clear the existing member list before adding new data
+                    memberList.clear();
+                    if (queryDocumentSnapshots.isEmpty()) {
+                        Log.d("Firestore", "No members found.");
+                    } else {
+                        Log.d("Firestore", "Members loaded successfully.");
+                        // Loop through the documents and create member objects
+                        for (QueryDocumentSnapshot document : queryDocumentSnapshots) {
+                            String name = document.contains("name") ? document.getString("name") : "";
+                            String username = document.contains("username") ? document.getString("username") : "";
+                            String email = document.contains("email") ? document.getString("email") : "";
+                            String role = document.contains("role") ? document.getString("role") : "";
+
+                            Member member = new Member();
+                            member.setName(name);
+                            member.setUsername(username);
+                            member.setEmail(email);
+                            member.setRole(role);
+
+                            memberList.add(member);
+                        }
+                        // Notify adapter that data has changed
+                        memberAdapter.notifyDataSetChanged();
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    // Log the error and show a toast message
+                    Log.e("Firestore", "Failed to load members: " + e.getMessage());
+                    Toast.makeText(getContext(), "Failed to load members: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                });
     }
 }
